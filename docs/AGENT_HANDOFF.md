@@ -68,7 +68,7 @@ FRONT → BACKEND
 
 - Emisor: OWNER
 - Destinatario: BACKEND
-- Estado: PENDING
+- Estado: REVIEW
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
@@ -89,8 +89,10 @@ Diseñar el esquema mínimo de PostgreSQL para una única lista compartida por d
 
 #### Respuesta de BACKEND
 
-Pendiente.
+2026-11-30: diseño documentado en [DATABASE.md](DATABASE.md), con aprobación de OWNER para products y list_state en la primera fase y processed_operations diferida. IDs BIGINT como cadenas en JSON, orden numérico por ID, versión global, carga inicial de diez productos vía Alembic. Sin código, migraciones ni pruebas ejecutadas.
 
 #### Revisión de FRONT / validación de OWNER
 
-Pendiente.
+OWNER: diseño aprobado para revisión de compatibilidad.
+
+FRONT: pendiente. Revisar compatibilidad de IDs String y orden del array con position local, versión global y snapshots completos, transición desde IDs sample-*, migración SQLite, cola duradera y protección de cambios offline. Identificar discrepancias y propuestas sin modificar código ni aprobar unilateralmente API_CONTRACT.md o SYNC_PROTOCOL.md. Registrar respuesta en esta sección y actualizar PROJECT_STATUS.md si corresponde; mantener REVIEW hasta cierre coordinado por BACKEND. Solicitar autorización antes de commit/push.

@@ -25,7 +25,7 @@
 
 ## Fase 3 - Backend
 
-- [ ] Diseñar base de datos (BACKEND, TASK-002).
+- [ ] Diseñar base de datos (BACKEND, TASK-002): diseño documentado y aprobado por OWNER, pendiente de revisión de FRONT (REVIEW).
 - [ ] Crear modelos SQLAlchemy.
 - [ ] Configurar Alembic.
 - [ ] Cargar productos predefinidos de forma idempotente.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-TASK-001 cerrada tras revisión de BACKEND. BACKEND debe realizar TASK-002: diseño de PostgreSQL para el MVP, documentarlo en DATABASE.md y solicitar revisión de FRONT y validación de OWNER. Después se acordarán el contrato API y el protocolo de sincronización antes de implementar la integración.
+FRONT: revisar compatibilidad del diseño de TASK-002 en DATABASE.md y registrar conclusiones en AGENT_HANDOFF.md. BACKEND: resolver observaciones y cerrar TASK-002 antes de acordar contrato API y protocolo de sincronización. Primera implementación: products y list_state mediante SQLAlchemy/Alembic; processed_operations diferida hasta la fase offline. No se han ejecutado migraciones ni pruebas de este diseño.

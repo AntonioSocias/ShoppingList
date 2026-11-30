@@ -52,11 +52,14 @@ Registrar fecha, decision, motivo y componentes afectados.
 - DEC-008: mantener funcionamiento offline y evitar pérdida de cambios locales.
 - Motivo: validar la comunicación y persistencia de extremo a extremo antes de ampliar funcionalidades.
 - Componentes afectados: BACKEND, FRONT y documentación compartida.
-- Las entidades de hogares, miembros y múltiples listas quedan fuera del MVP. Autenticación, polling, esquema técnico definitivo y contrato API siguen pendientes de validación; no exponer el servidor sin protección a Internet.
+- Las entidades de hogares, miembros y múltiples listas quedan fuera del MVP. Autenticación, polling y contrato API siguen pendientes de validación; el diseño de TASK-002 se registra más abajo; no exponer el servidor sin protección a Internet.
 
-### 2026-11-30 — Propuestas para TASK-002 (no aprobadas como diseño definitivo)
+### 2026-11-30 — Diseño de TASK-002 (aprobado por OWNER, pendiente de revisión de FRONT)
 
-- ID PostgreSQL BIGINT generado por identidad y serializado como cadena para Android.
-- Evaluar products, list_state y processed_operations, así como necesidad de revisiones por producto.
-- Mantener position en SQLite como orden recibido, sin añadirlo a PostgreSQL.
-- Validar las propuestas con FRONT y OWNER antes de implementar.
+- DEC-009: products con BIGINT IDENTITY, name, purchased y updated_at; sin revisión individual ni position en servidor. IDs serializados como cadenas; position local conserva el orden del snapshot.
+- DEC-010: list_state con una sola fila y versión global, incrementada únicamente con cambios efectivos, en la misma transacción.
+- DEC-011: diez productos iniciales mediante migración de datos Alembic registrada una sola vez.
+- DEC-012: primera implementación limitada a products y list_state; processed_operations se diseña ahora pero se migra en la fase offline.
+- Motivo: simplicidad del MVP y compatibilidad con Android. Detalles y restricciones en DATABASE.md.
+- Bloqueos de escritura, estrategia de snapshot consistente, tratamiento de IDs de ejemplo y contrato de idempotencia sujetos a revisión conjunta. No habilitar sincronización que pierda cambios locales.
+- No se ha implementado código ni ejecutado migraciones.
