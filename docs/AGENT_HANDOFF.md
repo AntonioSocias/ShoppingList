@@ -119,7 +119,7 @@ La revisión de FRONT se ha recibido y ha sido evaluada por BACKEND.
 
 - Emisor: OWNER
 - Destinatario: SHARED (BACKEND y FRONT)
-- Estado: REVIEW
+- Estado: DONE
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
@@ -142,3 +142,37 @@ Propuesta inicial en [API_CONTRACT.md](API_CONTRACT.md), pendiente de revisión 
 - **Fases.** Probar primero GET y PATCH en un entorno controlado del backend, incluidos orden, no-op, errores y coherencia entre la versión y los productos. La integración Android necesitará permiso `INTERNET` y comprobar la accesibilidad del servidor mediante HTTP. El intervalo de consulta puede quedar como parámetro del cliente. Mantener `POST /api/v1/sync` reservado y posponer escrituras offline, reintentos automáticos e importaciones que puedan pisar cambios reales hasta contar con cola duradera, UUID, confirmaciones y reconciliación probadas.
 
 Se contrastó la propuesta con el modelo y la persistencia Android. No se ejecutaron pruebas de endpoints ni migraciones. TASK-003 continúa en `REVIEW` hasta el acuerdo de FRONT y BACKEND y la validación de OWNER. [API_CONTRACT.md](API_CONTRACT.md) · [DECISIONS.md](DECISIONS.md) · [ANDROID_STATUS.md](ANDROID_STATUS.md)
+
+#### Cierre de BACKEND / OWNER
+
+BACKEND acepta las observaciones de FRONT y OWNER autoriza proceder. Contrato GET/PATCH cerrado en API_CONTRACT.md. No se habilita sincronización offline automática.
+
+### TASK-004
+
+- Emisor: OWNER
+- Destinatario: SHARED
+- Estado: PENDING
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+Definir protocolo offline: UUID, confirmaciones, orden, conflictos, reintentos, reconciliación y reinicios de entorno. No activar importación que pierda pendientes. Puede avanzar en paralelo a las pruebas del backend.
+
+### TASK-005
+
+- Emisor: OWNER
+- Destinatario: BACKEND
+- Estado: IN_PROGRESS
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+Implementar y probar models, Alembic, catálogo inicial, GET y PATCH. Primera migración products/list_state. Código inicial publicado; pendiente ejecutar migración y pruebas en entorno local. Sin processed_operations ni POST sync. API restringida a loopback por defecto.
+
+### TASK-006
+
+- Emisor: BACKEND
+- Destinatario: FRONT
+- Estado: PENDING
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+Preparar cliente HTTP Android aislado, DTO/parsing estricto del snapshot, configuración de URL, tratamiento de errores y pruebas con JSON y respuestas simuladas. Mantener UI y persistencia actuales sin activar peticiones automáticas, importación remota ni escritura/reintentos reales. No implementar aún cola offline ni modificar contrato. Preparar estrategia de integración y registrar resultados y pruebas aquí y en PROJECT_STATUS.md. No cambiar backend. Solicitar autorización antes de commit/push. Usar rama de trabajo separada si se realizan cambios concurrentes.

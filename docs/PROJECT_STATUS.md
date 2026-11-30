@@ -26,8 +26,8 @@
 ## Fase 3 - Backend
 
 - [x] Diseñar base de datos (BACKEND, TASK-002): aprobado por OWNER y revisado por FRONT.
-- [ ] Crear modelos SQLAlchemy.
-- [ ] Configurar Alembic.
+- [ ] Crear modelos SQLAlchemy (código inicial publicado, pendiente de pruebas).
+- [ ] Configurar Alembic (código inicial publicado, pendiente de ejecución).
 - [ ] Cargar productos predefinidos de forma idempotente.
 - [ ] Implementar consulta y marcado/desmarcado de productos.
 - [ ] Implementar sincronizacion.
@@ -35,8 +35,8 @@
 
 ## Fase 4 - Integracion Android
 
-- [ ] Definir contrato de la API (TASK-003 en REVIEW, con revisión de FRONT registrada). [TASK-003](AGENT_HANDOFF.md#task-003)
-- [ ] Integrar cliente HTTP.
+- [x] Definir contrato de la API (TASK-003, DONE).
+- [ ] Preparar cliente HTTP aislado y pruebas (FRONT, TASK-006).
 - [ ] Implementar cola de cambios pendientes.
 - [ ] Adaptar importSnapshot.
 - [ ] Probar sincronizacion.
@@ -47,8 +47,8 @@
 
 MVP: una única lista, dos usuarios/dispositivos, productos predefinidos, marcado/desmarcado, orden ascendente por ID y sincronización offline sin pérdida de cambios. Antes de importar snapshots automáticamente debe garantizarse la conservación de operaciones locales pendientes.
 
-Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, CRUD completo y orden personalizado. La estrategia de autenticación para pruebas locales está pendiente de validación; cualquier exposición a Internet requiere protección.
+Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, CRUD completo y orden personalizado. Sin autenticación solo en pruebas locales controladas; API en loopback por defecto. Cualquier exposición a Internet requiere protección.
 
 ## Siguiente tarea
 
-BACKEND y FRONT deben acordar el contrato REST tras la [revisión de TASK-003](AGENT_HANDOFF.md#task-003), pendiente de validación de OWNER. Después se probarán GET y PATCH en el backend de forma controlada. La sincronización offline de Android queda para la fase con cola duradera y reconciliación. OWNER autorizó descartar los ejemplos locales únicamente en la primera vinculación válida.
+TASK-005 BACKEND: ejecutar y comprobar migración y endpoints del código inicial. TASK-006 FRONT: preparar cliente HTTP y pruebas aisladas sin activar sincronización. TASK-004 SHARED: definir protocolo offline. TASK-003 DONE. Ninguna migración ni prueba de ejecución realizada por BACKEND todavía.

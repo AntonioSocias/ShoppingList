@@ -69,3 +69,10 @@ Registrar fecha, decision, motivo y componentes afectados.
 - DEC-013 (aprobada por OWNER): descartar los ocho productos de demostración y sus marcas locales únicamente durante la primera vinculación válida al catálogo remoto. Sin migración asistida ni asociación por nombre. No afecta a datos reales posteriores ni autoriza reinicializaciones automáticas.
 - FRONT confirma compatibilidad del esquema. BACKEND acepta IDs como cadenas, orden numérico recibido, metadatos de versión y migraciones SQLite conservadoras. Se acepta version como cadena decimal en la propuesta de contrato; el contrato completo sigue sujeto a validación conjunta.
 - TASK-002 cerrada como diseño; no se han ejecutado migraciones ni pruebas nuevas.
+
+### 2026-11-30 — Cierre de TASK-003 (OWNER autoriza continuar)
+
+- DEC-014: GET y PATCH devuelven snapshot completo, IDs y versión como cadenas; PATCH establece booleano estricto, sin toggle ni reintento automático.
+- DEC-015: polling inicial de 5 segundos configurable, en primer plano, sin peticiones solapadas.
+- DEC-016: HTTP sin autenticación solo para pruebas controladas; loopback por defecto, sin exposición a Internet. Acceso LAN físico requiere protección y autorización.
+- FRONT y BACKEND conformes. Protocolo offline pendiente de TASK-004. No se autoriza pérdida de cambios reales.

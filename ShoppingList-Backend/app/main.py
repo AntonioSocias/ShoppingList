@@ -3,6 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
+from app.products import router as products_router
 
 
 app = FastAPI(
@@ -10,6 +11,9 @@ app = FastAPI(
     description="Backend para listas de la compra compartidas",
     version="0.1.0"
 )
+
+
+app.include_router(products_router)
 
 
 @app.get("/")
