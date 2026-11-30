@@ -35,7 +35,7 @@
 
 ## Fase 4 - Integracion Android
 
-- [ ] Definir contrato de la API (TASK-003, propuesta BACKEND en REVIEW).
+- [ ] Definir contrato de la API (TASK-003 en REVIEW, con revisión de FRONT registrada). [TASK-003](AGENT_HANDOFF.md#task-003)
 - [ ] Integrar cliente HTTP.
 - [ ] Implementar cola de cambios pendientes.
 - [ ] Adaptar importSnapshot.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-FRONT debe revisar la propuesta de TASK-003 en API_CONTRACT.md. BACKEND y FRONT acordarán el contrato REST y OWNER validará su cierre; después se concretará el protocolo offline. TASK-002 DONE, sin migraciones ejecutadas. OWNER autorizó descartar los datos de demostración exclusivamente en la primera vinculación válida. No habilitar sincronización automática que pueda perder cambios reales. Primera implementación prevista: products y list_state; processed_operations diferida.
+BACKEND y FRONT deben acordar el contrato REST tras la [revisión de TASK-003](AGENT_HANDOFF.md#task-003), pendiente de validación de OWNER. Después se probarán GET y PATCH en el backend de forma controlada. La sincronización offline de Android queda para la fase con cola duradera y reconciliación. OWNER autorizó descartar los ejemplos locales únicamente en la primera vinculación válida.
