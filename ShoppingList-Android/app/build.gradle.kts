@@ -3,6 +3,8 @@ plugins {
 }
 
 val shoppingListServerUrl = providers.gradleProperty("shoppingListServerUrl")
+val shoppingListSyncEnabled = providers.gradleProperty("shoppingListSyncEnabled")
+val shoppingListPollMs = providers.gradleProperty("shoppingListPollMs")
 
 fun javaStringLiteral(value: String): String =
     "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"")
@@ -22,12 +24,19 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("boolean", "SHOPPING_LIST_SYNC_ENABLED", "false")
+        buildConfigField("long", "SHOPPING_LIST_POLL_MS", "5000L")
         buildConfigField("String", "SHOPPING_LIST_SERVER_URL",
             javaStringLiteral(shoppingListServerUrl.getOrElse("")))
     }
 
     buildTypes {
         debug {
+            val pollMs = shoppingListPollMs.getOrElse("5000").toLong()
+            require(pollMs > 0) { "shoppingListPollMs must be positive" }
+            buildConfigField("boolean", "SHOPPING_LIST_SYNC_ENABLED",
+                shoppingListSyncEnabled.getOrElse("false").toBooleanStrict().toString())
+            buildConfigField("long", "SHOPPING_LIST_POLL_MS", "${pollMs}L")
             buildConfigField("String", "SHOPPING_LIST_SERVER_URL",
                 javaStringLiteral(shoppingListServerUrl.getOrElse("http://10.0.2.2:8000")))
         }

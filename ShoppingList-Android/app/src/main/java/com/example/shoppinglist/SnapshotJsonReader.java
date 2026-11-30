@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import java.util.regex.Pattern;
 
 final class SnapshotJsonReader {
@@ -18,32 +19,98 @@ final class SnapshotJsonReader {
     private SnapshotJsonReader() {}
 
     static ShoppingListSnapshot read(String json) throws ShoppingListApiException {
-        try (JsonReader reader = new JsonReader(new StringReader(json))) {
-            reader.setStrictness(Strictness.STRICT);
-            long version = 0;
-            List<ShoppingItem> products = null;
+        return parse(json, SnapshotJsonReader::readSnapshot);
+    }
+
+    static SyncResponse readSyncResponse(String json, UUID expectedId) throws ShoppingListApiException {
+        return parse(json, reader -> {
+            ShoppingListSnapshot snapshot = null;
+            long appliedVersion = 0;
             Set<String> fields = new HashSet<>();
             reader.beginObject();
             while (reader.hasNext()) {
                 switch (readField(reader, fields)) {
-                    case "version":
-                        version = parsePositiveBigint(readString(reader));
+                    case "ack":
+                        appliedVersion = readAcknowledgement(reader, expectedId);
                         break;
-                    case "products":
-                        products = readProducts(reader);
+                    case "snapshot":
+                        snapshot = readSnapshot(reader);
                         break;
                     default:
                         reader.skipValue();
                 }
             }
             reader.endObject();
-            if (version == 0 || products == null || reader.peek() != JsonToken.END_DOCUMENT) {
-                throw new IllegalArgumentException("Expected one complete snapshot");
+            if (snapshot == null || appliedVersion == 0) {
+                throw new IllegalArgumentException("Expected an ACK and a complete snapshot");
             }
-            return new ShoppingListSnapshot(version, products);
+            return new SyncResponse(expectedId, appliedVersion, snapshot);
+        });
+    }
+
+    private static long readAcknowledgement(JsonReader reader, UUID expectedId) throws IOException {
+        String operationId = null;
+        long appliedVersion = 0;
+        Set<String> fields = new HashSet<>();
+        reader.beginObject();
+        while (reader.hasNext()) {
+            switch (readField(reader, fields)) {
+                case "operation_id":
+                    operationId = readString(reader);
+                    break;
+                case "applied_version":
+                    appliedVersion = parsePositiveBigint(readString(reader));
+                    break;
+                default:
+                    reader.skipValue();
+            }
+        }
+        reader.endObject();
+        if (!expectedId.toString().equals(operationId) || appliedVersion == 0) {
+            throw new IllegalArgumentException("Expected an ACK for the sent operation");
+        }
+        return appliedVersion;
+    }
+
+    private static ShoppingListSnapshot readSnapshot(JsonReader reader) throws IOException {
+        long version = 0;
+        List<ShoppingItem> products = null;
+        Set<String> fields = new HashSet<>();
+        reader.beginObject();
+        while (reader.hasNext()) {
+            switch (readField(reader, fields)) {
+                case "version":
+                    version = parsePositiveBigint(readString(reader));
+                    break;
+                case "products":
+                    products = readProducts(reader);
+                    break;
+                default:
+                    reader.skipValue();
+            }
+        }
+        reader.endObject();
+        if (version == 0 || products == null) {
+            throw new IllegalArgumentException("Expected one complete snapshot");
+        }
+        return new ShoppingListSnapshot(version, products);
+    }
+
+    private static <T> T parse(String json, Reader<T> parser) throws ShoppingListApiException {
+        try (JsonReader reader = new JsonReader(new StringReader(json))) {
+            reader.setStrictness(Strictness.STRICT);
+            T result = parser.read(reader);
+            if (reader.peek() != JsonToken.END_DOCUMENT) {
+                throw new IllegalArgumentException("Unexpected JSON after response");
+            }
+            return result;
         } catch (IOException | IllegalStateException | IllegalArgumentException e) {
             throw ShoppingListApiException.invalidResponse(e);
         }
+    }
+
+    private interface Reader<T> {
+        T read(JsonReader reader) throws IOException;
     }
 
     private static List<ShoppingItem> readProducts(JsonReader reader) throws IOException {

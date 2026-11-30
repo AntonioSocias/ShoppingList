@@ -23,7 +23,9 @@ public final class ShoppingListApi {
 
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
 
+    private final HttpUrl baseUrl;
     private final HttpUrl productsUrl;
+    private final HttpUrl syncUrl;
     private final OkHttpClient httpClient;
 
     /** Uses the server URL configured for the current build. */
@@ -48,7 +50,9 @@ public final class ShoppingListApi {
         if (!BuildConfig.DEBUG && !baseUrl.isHttps()) {
             throw new IllegalArgumentException("The server URL must use HTTPS in release builds");
         }
+        this.baseUrl = baseUrl;
         productsUrl = baseUrl.newBuilder().addPathSegments("api/v1/products").build();
+        syncUrl = baseUrl.newBuilder().addPathSegments("api/v1/sync").build();
         this.httpClient = httpClient.newBuilder()
                 .retryOnConnectionFailure(false)
                 .followRedirects(false)
@@ -58,7 +62,7 @@ public final class ShoppingListApi {
 
     @WorkerThread
     public ShoppingListSnapshot getProducts() throws ShoppingListApiException {
-        return execute(request(productsUrl).get().build());
+        return SnapshotJsonReader.read(execute(request(productsUrl).get().build()));
     }
 
     /**
@@ -70,14 +74,28 @@ public final class ShoppingListApi {
             throws ShoppingListApiException {
         SnapshotJsonReader.parsePositiveBigint(productId);
         HttpUrl url = productsUrl.newBuilder().addPathSegment(productId).build();
-        return execute(request(url).patch(new PurchaseBody(purchased)).build());
+        String json = "{\"purchased\":" + purchased + "}";
+        return SnapshotJsonReader.read(execute(request(url).patch(new SingleSendJsonBody(json)).build()));
+    }
+
+    String serverOrigin() {
+        return baseUrl.toString();
+    }
+
+    @WorkerThread
+    SyncResponse sync(SyncOperation operation) throws ShoppingListApiException {
+        SnapshotJsonReader.parsePositiveBigint(operation.productId);
+        String json = "{\"operation_id\":\"" + operation.id + "\",\"product_id\":\""
+                + operation.productId + "\",\"purchased\":" + operation.purchased + "}";
+        Request request = request(syncUrl).post(new SingleSendJsonBody(json)).build();
+        return SnapshotJsonReader.readSyncResponse(execute(request), operation.id);
     }
 
     private Request.Builder request(HttpUrl url) {
         return new Request.Builder().url(url).header("Accept", "application/json");
     }
 
-    private ShoppingListSnapshot execute(Request request) throws ShoppingListApiException {
+    private String execute(Request request) throws ShoppingListApiException {
         try (Response response = httpClient.newCall(request).execute()) {
             if (response.code() != 200) {
                 throw ShoppingListApiException.http(response.code());
@@ -88,7 +106,7 @@ public final class ShoppingListApi {
                     || !"json".equals(contentType.subtype())) {
                 throw ShoppingListApiException.invalidResponse(null);
             }
-            return readSnapshot(body);
+            return decodeJson(body);
         } catch (ShoppingListApiException e) {
             throw e;
         } catch (InterruptedIOException e) {
@@ -98,21 +116,20 @@ public final class ShoppingListApi {
         }
     }
 
-    private ShoppingListSnapshot readSnapshot(ResponseBody body) throws IOException {
+    private String decodeJson(ResponseBody body) throws IOException {
         byte[] bytes = body.bytes();
         try {
-            String json = StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
-            return SnapshotJsonReader.read(json);
+            return StandardCharsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString();
         } catch (CharacterCodingException e) {
             throw ShoppingListApiException.invalidResponse(e);
         }
     }
 
-    private static final class PurchaseBody extends RequestBody {
+    private static final class SingleSendJsonBody extends RequestBody {
         private final byte[] json;
 
-        PurchaseBody(boolean purchased) {
-            json = ("{\"purchased\":" + purchased + "}").getBytes(StandardCharsets.UTF_8);
+        SingleSendJsonBody(String json) {
+            this.json = json.getBytes(StandardCharsets.UTF_8);
         }
 
         @Override

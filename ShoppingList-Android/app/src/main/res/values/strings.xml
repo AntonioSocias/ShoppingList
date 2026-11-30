@@ -8,6 +8,12 @@
     <string name="shopping_item_pending">Pendiente</string>
     <string name="shopping_list_storage_error">No se pudo acceder a la lista guardada</string>
     <string name="shopping_list_outdated">La lista no está actualizada. Se muestran los datos guardados.</string>
+    <string name="shopping_sync_rejected">El servidor rechazó un cambio. El envío de cambios está en pausa.</string>
+    <string name="shopping_sync_missing_product">Falta un producto con cambios pendientes. Los cambios se conservan.</string>
+    <string name="shopping_sync_binding_blocked">La lista local no se puede vincular a este servidor. Se conservan los datos guardados.</string>
+    <string name="shopping_sync_resolve">Resolver</string>
+    <string name="shopping_sync_discard">Descartar</string>
+    <string name="shopping_sync_discard_message">¿Descartar el cambio rechazado y reanudar el envío de los demás cambios?</string>
 
     <string-array name="sample_shopping_items">
         <item>Leche</item>
