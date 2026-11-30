@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-TASK-004 en REVIEW: FRONT revisa SYNC_PROTOCOL.md y OWNER valida decisiones. TASK-005 sigue IN_PROGRESS: OWNER comunica pruebas básicas correctas; pendientes errores HTTP y concurrencia. TASK-006 DONE, cliente aislado integrado; no se han ejecutado peticiones reales desde Android. Tras acuerdo del protocolo, formalizar implementación de POST sync y cola SQLite en paralelo, y pruebas de integración de dos emuladores.
+TASK-004 sigue en REVIEW. FRONT registró la revisión de SQLite, cola y reconciliación. Quedan el acuerdo con BACKEND y la validación de OWNER. [TASK-004](AGENT_HANDOFF.md#task-004) TASK-005 sigue IN_PROGRESS: OWNER comunica pruebas básicas correctas; pendientes errores HTTP y concurrencia. TASK-006 DONE, cliente aislado integrado; no se han ejecutado peticiones reales desde Android. Tras acuerdo del protocolo, formalizar implementación de POST sync y cola SQLite en paralelo, y pruebas de integración de dos emuladores.
