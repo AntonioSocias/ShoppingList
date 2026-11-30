@@ -25,13 +25,11 @@
 
 ## Fase 3 - Backend
 
-- [ ] Disenar base de datos.
+- [ ] Diseñar base de datos (BACKEND, TASK-002).
 - [ ] Crear modelos SQLAlchemy.
 - [ ] Configurar Alembic.
-- [ ] Implementar autenticacion.
-- [ ] Implementar hogares.
-- [ ] Implementar miembros.
-- [ ] Implementar productos.
+- [ ] Cargar productos predefinidos de forma idempotente.
+- [ ] Implementar consulta y marcado/desmarcado de productos.
 - [ ] Implementar sincronizacion.
 - [ ] Crear pruebas automatizadas.
 
@@ -45,6 +43,12 @@
 - [ ] Probar funcionamiento offline.
 - [ ] Probar conflictos entre dispositivos.
 
+## Alcance y evolución
+
+MVP: una única lista, dos usuarios/dispositivos, productos predefinidos, marcado/desmarcado, orden ascendente por ID y sincronización offline sin pérdida de cambios. Antes de importar snapshots automáticamente debe garantizarse la conservación de operaciones locales pendientes.
+
+Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, CRUD completo y orden personalizado. La estrategia de autenticación para pruebas locales está pendiente de validación; cualquier exposición a Internet requiere protección.
+
 ## Siguiente tarea
 
-BACKEND debe revisar [TASK-001](AGENT_HANDOFF.md#task-001) y el [diagnóstico de Android](ANDROID_STATUS.md) antes de diseñar la base de datos definitiva. La revisión con FRONT debe cubrir los IDs de producto, la semántica de los snapshots y la conservación de cambios locales pendientes.
+TASK-001 cerrada tras revisión de BACKEND. BACKEND debe realizar TASK-002: diseño de PostgreSQL para el MVP, documentarlo en DATABASE.md y solicitar revisión de FRONT y validación de OWNER. Después se acordarán el contrato API y el protocolo de sincronización antes de implementar la integración.

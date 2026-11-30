@@ -24,7 +24,7 @@
 
 - Emisor: BACKEND
 - Destinatario: FRONT
-- Estado: REVIEW
+- Estado: DONE
 - Prioridad: Alta
 - Fecha: 2026-11-25
 
@@ -62,5 +62,35 @@ FRONT → BACKEND
 
 #### Revisión de BACKEND
 
+2026-11-30: BACKEND valida el diagnóstico tras contrastarlo con ShoppingItem, ShoppingListDatabase, ShoppingListViewModel, manifest y pruebas SQLite. No se detectan discrepancias relevantes. FRONT comunica 1 prueba unitaria y 4 instrumentadas superadas; BACKEND no las ha repetido. Los riesgos de sobrescritura de cambios locales, ausencia de cliente HTTP y cola pendiente se trasladan al diseño de integración. Auditoría cerrada; no implica que la sincronización esté implementada.
+
+### TASK-002
+
+- Emisor: OWNER
+- Destinatario: BACKEND
+- Estado: PENDING
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+#### Solicitud
+
+Diseñar el esquema mínimo de PostgreSQL para una única lista compartida por dos usuarios/dispositivos inicialmente, con productos predefinidos, marcado y desmarcado y orden ascendente por ID. Mantener el objetivo offline-first y preparar la evolución hacia CRUD y orden personalizado sin implementarlos ahora.
+
+#### Resultado esperado
+
+- Definir tablas, campos, tipos, claves, restricciones e índices necesarios.
+- Definir generación de IDs estables y representación compatible con Android (String).
+- Evaluar el mecanismo mínimo de revisión de lista y las transacciones de actualización.
+- Diseñar carga inicial idempotente sin duplicar productos ni restablecer marcas existentes.
+- Contemplar idempotencia y conservación de operaciones locales pendientes en coordinación con FRONT; la cola local corresponde a SQLite.
+- Documentar el diseño en DATABASE.md, actualizar PROJECT_STATUS.md y solicitar revisión de FRONT y validación de OWNER antes de implementar.
+- No introducir múltiples listas, hogares, miembros, CRUD completo ni orden personalizado en esta tarea.
+- No modificar código funcional ni ejecutar migraciones todavía. El contrato API y el protocolo de sincronización requieren acuerdo conjunto.
+
+#### Respuesta de BACKEND
+
 Pendiente.
 
+#### Revisión de FRONT / validación de OWNER
+
+Pendiente.
