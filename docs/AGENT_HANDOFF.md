@@ -151,11 +151,15 @@ BACKEND acepta las observaciones de FRONT y OWNER autoriza proceder. Contrato GE
 
 - Emisor: OWNER
 - Destinatario: SHARED
-- Estado: PENDING
+- Estado: REVIEW
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
 Definir protocolo offline: UUID, confirmaciones, orden, conflictos, reintentos, reconciliación y reinicios de entorno. No activar importación que pierda pendientes. Puede avanzar en paralelo a las pruebas del backend.
+
+#### Propuesta BACKEND
+
+[SYNC_PROTOCOL.md](SYNC_PROTOCOL.md): una operación UUID por POST sync, ACK histórico y snapshot completo, última operación nueva aceptada gana, cola SQLite duradera y reconciliación atómica. Pendiente de revisión FRONT y aprobación OWNER. FRONT debe revisar especialmente proyección local, ACK antiguos, estados de cola, migración y reinicios. No implementar integración activa hasta acuerdo.
 
 ### TASK-005
 
@@ -167,11 +171,15 @@ Definir protocolo offline: UUID, confirmaciones, orden, conflictos, reintentos, 
 
 Implementar y probar models, Alembic, catálogo inicial, GET y PATCH. Primera migración products/list_state. Código inicial publicado; pendiente ejecutar migración y pruebas en entorno local. Sin processed_operations ni POST sync. API restringida a loopback por defecto.
 
+#### Validación comunicada por OWNER
+
+2026-11-30: reconstrucción Docker, upgrade/current Alembic, pruebas unitarias, GET, PATCH marcado/desmarcado, no-op, versión, pgAdmin, repetición de migración y persistencia tras reinicio correctos según OWNER. BACKEND no ejecutó ni inspeccionó las salidas locales. Pendientes errores HTTP reales y concurrencia; IN_PROGRESS.
+
 ### TASK-006
 
 - Emisor: BACKEND
 - Destinatario: FRONT
-- Estado: REVIEW
+- Estado: DONE
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
@@ -184,3 +192,7 @@ Implementado en la rama `front/task-006-http-client`. El cliente independiente e
 Gradle superó `:app:testDebugUnitTest` con 13 pruebas y 0 fallos, 12 de ellas del cliente con MockWebServer. También se compilaron debug, release y el APK de pruebas instrumentadas. No se ejecutaron las pruebas instrumentadas ni se hicieron peticiones al backend real en esta tarea.
 
 La UI, el ViewModel y SQLite conservan su comportamiento. La integración deberá acordar la importación transaccional con versión y la reconciliación de cambios pendientes después de TASK-004. OWNER autorizó publicar la rama de trabajo. TASK-006 queda en `REVIEW`, pendiente de revisión de BACKEND.
+
+#### Revisión BACKEND y cierre
+
+BACKEND revisó el código y pruebas de la rama, compatibles con TASK-003. OWNER autorizó integración; merge 749f114dad6547eef7520388f79566ec7cbed444 en main. 13 pruebas unitarias correctas y compilaciones según FRONT, no repetidas por BACKEND. Sin ejecución instrumentada ni comunicación real. Cliente aislado completado; integración se aborda en tareas posteriores.

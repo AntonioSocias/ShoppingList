@@ -26,17 +26,17 @@
 ## Fase 3 - Backend
 
 - [x] Diseñar base de datos (BACKEND, TASK-002): aprobado por OWNER y revisado por FRONT.
-- [ ] Crear modelos SQLAlchemy (código inicial publicado, pendiente de pruebas).
-- [ ] Configurar Alembic (código inicial publicado, pendiente de ejecución).
-- [ ] Cargar productos predefinidos de forma idempotente.
-- [ ] Implementar consulta y marcado/desmarcado de productos.
+- [x] Crear modelos SQLAlchemy (validación local comunicada por OWNER).
+- [x] Configurar Alembic y ejecutar primera migración (OWNER).
+- [x] Cargar productos predefinidos de forma idempotente (OWNER).
+- [x] Implementar consulta y marcado/desmarcado de productos (pruebas básicas OWNER).
 - [ ] Implementar sincronizacion.
 - [ ] Crear pruebas automatizadas.
 
 ## Fase 4 - Integracion Android
 
 - [x] Definir contrato de la API (TASK-003, DONE).
-- [x] Preparar cliente HTTP aislado y pruebas (FRONT, TASK-006 en REVIEW). [TASK-006](AGENT_HANDOFF.md#task-006)
+- [x] Preparar cliente HTTP aislado y pruebas (TASK-006, DONE, integrado en main).
 - [ ] Implementar cola de cambios pendientes.
 - [ ] Adaptar importSnapshot.
 - [ ] Probar sincronizacion.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-TASK-005 BACKEND: ejecutar y comprobar migración y endpoints del código inicial. TASK-006 FRONT: cliente HTTP aislado y pruebas simuladas completados, pendientes de revisión. TASK-004 SHARED: definir protocolo offline. TASK-003 DONE. Ninguna migración ni prueba de ejecución realizada por BACKEND todavía.
+TASK-004 en REVIEW: FRONT revisa SYNC_PROTOCOL.md y OWNER valida decisiones. TASK-005 sigue IN_PROGRESS: OWNER comunica pruebas básicas correctas; pendientes errores HTTP y concurrencia. TASK-006 DONE, cliente aislado integrado; no se han ejecutado peticiones reales desde Android. Tras acuerdo del protocolo, formalizar implementación de POST sync y cola SQLite en paralelo, y pruebas de integración de dos emuladores.

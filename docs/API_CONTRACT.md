@@ -2,7 +2,7 @@
 
 ## Estado
 
-TASK-003 — Contrato básico aprobado por OWNER y acordado por BACKEND y FRONT el 2026-11-30. Código inicial GET/PATCH publicado en TASK-005, pendiente de pruebas de ejecución. El protocolo offline sigue pendiente de TASK-004.
+TASK-003 — Contrato básico aprobado por OWNER y acordado por BACKEND y FRONT el 2026-11-30. GET/PATCH publicado en TASK-005; pruebas básicas correctas según OWNER, pendientes errores HTTP y concurrencia. El protocolo offline sigue pendiente de TASK-004.
 
 ## Alcance
 
@@ -73,6 +73,8 @@ POST /api/v1/sync queda reservado para operaciones UUID, confirmaciones y snapsh
 
 ## Validación prevista
 
-GET ordenado y consistente, IDs grandes, PATCH true/false y no-op, ID inexistente y malformado, booleanos no válidos, errores de base de datos, concurrencia y reinicio sin pérdida de estado. FRONT ha revisado compatibilidad con SQLite y formato de snapshot. No se han ejecutado pruebas de estos endpoints todavía.
+GET ordenado y consistente, IDs grandes, PATCH true/false y no-op, ID inexistente y malformado, booleanos no válidos, errores de base de datos, concurrencia y reinicio sin pérdida de estado. FRONT ha revisado compatibilidad con SQLite y formato de snapshot. OWNER comunica pruebas básicas GET/PATCH, no-op y persistencia correctas; errores HTTP y concurrencia pendientes.
 
 OpenAPI del entorno local: http://localhost:8000/openapi.json
+
+La propuesta de POST sync se encuentra en SYNC_PROTOCOL.md (TASK-004, REVIEW). No forma parte del contrato aprobado hasta acuerdo conjunto.
