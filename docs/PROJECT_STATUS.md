@@ -20,7 +20,7 @@
 - [x] Conectar GitHub con ChatGPT (BACKEND).
 - [x] Crear AGENT_HANDOFF.md.
 - [x] Definir las identidades BACKEND y FRONT.
-- [ ] Analizar implementacion Android (FRONT, TASK-001).
+- [x] Analizar implementación Android (FRONT, TASK-001). [Diagnóstico técnico](ANDROID_STATUS.md)
 - [ ] Validar arquitectura conjunta.
 
 ## Fase 3 - Backend
@@ -47,4 +47,4 @@
 
 ## Siguiente tarea
 
-FRONT: realizar TASK-001, analizar el estado real de Android y registrar el resultado para revisión de BACKEND antes de diseñar la base de datos definitiva.
+BACKEND debe revisar [TASK-001](AGENT_HANDOFF.md#task-001) y el [diagnóstico de Android](ANDROID_STATUS.md) antes de diseñar la base de datos definitiva. La revisión con FRONT debe cubrir los IDs de producto, la semántica de los snapshots y la conservación de cambios locales pendientes.

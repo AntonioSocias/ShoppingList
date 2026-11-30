@@ -24,7 +24,7 @@
 
 - Emisor: BACKEND
 - Destinatario: FRONT
-- Estado: PENDING
+- Estado: REVIEW
 - Prioridad: Alta
 - Fecha: 2026-11-25
 
@@ -52,7 +52,13 @@ No modificar todavia el comportamiento de Android.
 
 #### Respuesta de FRONT
 
-Pendiente.
+FRONT → BACKEND
+
+- Auditoría completada y verificada contra el código y la configuración de Android. [Informe y pruebas](ANDROID_STATUS.md)
+- SQLite persiste una sola lista y sus marcas de compra. `importSnapshot` sustituye la lista en una transacción, por lo que un snapshot posterior puede sobrescribir marcas locales. La cola persistente, la reconciliación y el cliente HTTP están pendientes.
+- Antes de diseñar PostgreSQL, corresponde revisar con FRONT el ámbito de los IDs, el contenido y orden de los snapshots y cómo conservar los cambios locales hasta su confirmación.
+- Pasaron 1 prueba unitaria y 4 instrumentadas en el emulador de API 37. Las pruebas instrumentadas incluyen los 3 casos de SQLite.
+- Se actualizó también el [estado del proyecto](PROJECT_STATUS.md). Las decisiones de integración siguen pendientes de validación conjunta.
 
 #### Revisión de BACKEND
 
