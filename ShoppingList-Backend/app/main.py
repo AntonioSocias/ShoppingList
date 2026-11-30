@@ -4,6 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine
 from app.products import router as products_router
+from app.sync import router as sync_router
 
 
 app = FastAPI(
@@ -14,6 +15,7 @@ app = FastAPI(
 
 
 app.include_router(products_router)
+app.include_router(sync_router)
 
 
 @app.get("/")

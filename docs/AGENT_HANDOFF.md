@@ -151,7 +151,7 @@ BACKEND acepta las observaciones de FRONT y OWNER autoriza proceder. Contrato GE
 
 - Emisor: OWNER
 - Destinatario: SHARED
-- Estado: REVIEW
+- Estado: DONE
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
@@ -173,7 +173,11 @@ Definir protocolo offline: UUID, confirmaciones, orden, conflictos, reintentos, 
 
 **Aceptación propuesta.** Probar migración desde v1 y fallo de la primera vinculación, dos toques sobre el mismo producto mientras el primero está en vuelo, reinicio de Android con cola, pérdida de respuesta tras commit, un ACK histórico tras un cambio del otro dispositivo, snapshot igual o antiguo, rechazo definitivo con pendientes posteriores y convergencia de ambos dispositivos tras reconectar.
 
-Se contrastó la propuesta con el acceso SQLite, el ViewModel y el cliente actual. La revisión fue documental y no ejecutó migraciones ni pruebas de integración. TASK-004 permanece en `REVIEW` para acordar con BACKEND la proyección y el tratamiento del ACK y someterlos a validación de OWNER. [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md) · [DATABASE.md](DATABASE.md) · [API_CONTRACT.md](API_CONTRACT.md)
+Se contrastó la propuesta con el acceso SQLite, el ViewModel y el cliente actual. La revisión fue documental y no ejecutó migraciones ni pruebas de integración. La revisión de FRONT queda aceptada en el cierre siguiente. [SYNC_PROTOCOL.md](SYNC_PROTOCOL.md) · [DATABASE.md](DATABASE.md) · [API_CONTRACT.md](API_CONTRACT.md)
+
+#### Cierre BACKEND / OWNER
+
+2026-11-30: OWNER autoriza cerrar TASK-004 y proceder con 007/008. BACKEND acepta propuestas de FRONT, incluida base remota en shopping_items, proyección de pendientes y ACK conjunto sin estado confirmado persistente. SYNC_PROTOCOL.md y API_CONTRACT.md acordados. No se han ejecutado pruebas nuevas.
 
 ### TASK-005
 
@@ -210,3 +214,33 @@ La UI, el ViewModel y SQLite conservan su comportamiento. La integración deber�
 #### Revisión BACKEND y cierre
 
 BACKEND revisó el código y pruebas de la rama, compatibles con TASK-003. OWNER autorizó integración; merge 749f114dad6547eef7520388f79566ec7cbed444 en main. 13 pruebas unitarias correctas y compilaciones según FRONT, no repetidas por BACKEND. Sin ejecución instrumentada ni comunicación real. Cliente aislado completado; integración se aborda en tareas posteriores.
+
+### TASK-007
+
+- Emisor: OWNER
+- Destinatario: BACKEND
+- Estado: IN_PROGRESS
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+Implementar POST sync, ProcessedOperation, segunda migración y pruebas de ACK histórico, duplicados, no-op, conflicto, errores y concurrencia. Código inicial publicado, pendiente de ejecutar pruebas y migración local. No exponer API ni borrar historial.
+
+### TASK-008
+
+- Emisor: OWNER
+- Destinatario: FRONT
+- Estado: PENDING
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+Implementar SQLite v2, base remota y proyección, cola UUID durable, POST sync, parser de ACK, sincronizador único en primer plano y adaptación del ViewModel. Seguir SYNC_PROTOCOL.md aprobado. Probar migración, vinculación, pendientes, ACK históricos y rechazos con simulaciones e instrumentación. Mantener integración real desactivada por defecto hasta validación de TASK-007/008; preparar activación controlada debug para TASK-009. Trabajar en rama front/task-008-offline-sync y no modificar backend ni contrato. Registrar resultados y pedir autorización antes de commit/push.
+
+### TASK-009
+
+- Emisor: OWNER
+- Destinatario: SHARED
+- Estado: PENDING
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+Validación integral en dos emuladores, tras TASK-007/008: convergencia, desconexión, reinicios, reintentos, rechazo, persistencia y conflictos. No declarar MVP completo hasta superar pruebas.

@@ -37,7 +37,7 @@ En una migración de datos versionada por Alembic, insertar una sola vez, en est
 
 Cada cambio efectivo de purchased y el incremento de version se guardan en una única transacción; actualizar ambos updated_at explícitamente. Una petición que solicita el estado ya existente no incrementa version. Como propuesta de implementación, bloquear la fila list_state antes de leer/modificar productos (orden de bloqueo uniforme), serializando escrituras. Incrementar version mediante SQL, no mediante un valor leído fuera de la transacción. Para snapshots, leer versión y productos en una misma vista consistente (por ejemplo una transacción REPEATABLE READ de solo lectura o una única consulta). Leer productos con ORDER BY id ASC. No comparar timestamps de dispositivos para resolver conflictos. La política de última operación nueva aceptada sigue pendiente de acuerdo conjunto.
 
-## Segunda migración: processed_operations (diseño diferido)
+## Segunda migración: processed_operations (TASK-007)
 
 | Campo | Tipo candidato |
 | --- | --- |
@@ -47,7 +47,7 @@ Cada cambio efectivo de purchased y el incremento de version se guardan en una �
 | applied_version | BIGINT NOT NULL |
 | processed_at | TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP |
 
-Guardar el identificador y contenido de la operación, junto con la versión resultante, atómicamente con su aplicación. Un reintento con el mismo ID y contenido devuelve confirmación sin repetir el cambio ni incrementar versión; reutilizar ID con contenido distinto se rechaza. La confirmación histórica no sustituye al snapshot actual. Definir con FRONT confirmaciones, rechazos, retención y relación con futuros borrados antes de implementar; no se decide aún una clave foránea. La clave primaria es el índice inicial. No crear esta tabla en la primera migración. No habilitar reintentos offline de escrituras ni importación automática que pueda perder cambios antes de implementar y probar la idempotencia y reconciliación correspondientes.
+Guardar el identificador y contenido de la operación, junto con la versión resultante, atómicamente con su aplicación. Un reintento con el mismo ID y contenido devuelve confirmación sin repetir el cambio ni incrementar versión; reutilizar ID con contenido distinto se rechaza. La confirmación histórica no sustituye al snapshot actual. TASK-004 acuerda ACK histórico, 409 por contenido distinto, retención completa durante MVP y ausencia de FK para preservar historial. product_id y applied_version positivos. Segunda migración publicada, pendiente de ejecución. La clave primaria es el índice inicial. No crear esta tabla en la primera migración. No habilitar reintentos offline de escrituras ni importación automática que pueda perder cambios antes de implementar y probar la idempotencia y reconciliación correspondientes.
 
 ## Compatibilidad Android y API (propuesta para revisión conjunta)
 

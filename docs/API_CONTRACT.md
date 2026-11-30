@@ -2,7 +2,7 @@
 
 ## Estado
 
-TASK-003 — Contrato básico aprobado por OWNER y acordado por BACKEND y FRONT el 2026-11-30. GET/PATCH publicado en TASK-005; pruebas básicas correctas según OWNER, pendientes errores HTTP y concurrencia. El protocolo offline sigue pendiente de TASK-004.
+TASK-003 — Contrato básico aprobado por OWNER y acordado por BACKEND y FRONT el 2026-11-30. GET/PATCH publicado en TASK-005; pruebas básicas correctas según OWNER, pendientes errores HTTP y concurrencia. TASK-004 aprobado; POST sync implementado inicialmente en TASK-007, pendiente de pruebas.
 
 ## Alcance
 
@@ -16,7 +16,7 @@ Una sola lista global de productos predefinidos, consulta y marcado/desmarcado. 
 | GET | /health | Implementado |
 | GET | /api/v1/products | Código inicial, pendiente de pruebas |
 | PATCH | /api/v1/products/{id} | Código inicial, pendiente de pruebas |
-| POST | /api/v1/sync | Reservado para fase offline; sin contrato definitivo |
+| POST | /api/v1/sync | Código inicial TASK-007, pendiente de pruebas |
 
 GET /health devuelve 200 con api=online y database=connected; 503 si la base no está disponible, según implementación existente.
 
@@ -59,6 +59,7 @@ PATCH establece un valor pero, sin UUID persistido, repetirlo después de un cam
 | HTTP | Significado |
 | --- | --- |
 | 404 | Producto inexistente |
+| 409 | UUID reutilizado con contenido distinto (sync) |
 | 422 | ID o cuerpo inválido |
 | 503 | Base de datos temporalmente no disponible |
 | 500 | Error interno inesperado |
@@ -69,7 +70,7 @@ Usar formato FastAPI detail (cadena o lista de validación según error); el cli
 
 En la primera vinculación válida, OWNER autoriza descartar solo los ocho ejemplos sample-* y sus marcas; no asociar por nombre ni transferirlos. Registrar la vinculación junto con la importación de forma atómica. No volver a sembrar ejemplos tras vincular. Para datos reales, conservar cambios pendientes siempre. Guardar última versión aplicada; aplicar la primera válida, omitir versiones iguales y descartar menores; tratar confirmaciones separadamente. No asumir que una versión menor implica un reinicio del servidor. Reinicializaciones de entornos requieren acción explícita y verificar la identidad de los productos.
 
-POST /api/v1/sync queda reservado para operaciones UUID, confirmaciones y snapshots. Formato, orden, deduplicación, versiones aplicadas, conflictos, rechazos y retención se acuerdan en el protocolo siguiente. No implementar ni activar sincronización automática insegura mientras tanto.
+POST /api/v1/sync utiliza una operación UUID por petición y devuelve ACK histórico y snapshot completo; el contrato normativo está en SYNC_PROTOCOL.md (TASK-004 aprobado). PATCH permanece para pruebas controladas, Android usa POST sync para cambios reales. No implementar ni activar sincronización automática insegura mientras tanto.
 
 ## Validación prevista
 
@@ -77,4 +78,4 @@ GET ordenado y consistente, IDs grandes, PATCH true/false y no-op, ID inexistent
 
 OpenAPI del entorno local: http://localhost:8000/openapi.json
 
-La propuesta de POST sync se encuentra en SYNC_PROTOCOL.md (TASK-004, REVIEW). No forma parte del contrato aprobado hasta acuerdo conjunto.
+El contrato aprobado de POST sync se encuentra en SYNC_PROTOCOL.md (TASK-004, DONE).

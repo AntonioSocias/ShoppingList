@@ -76,3 +76,11 @@ Registrar fecha, decision, motivo y componentes afectados.
 - DEC-015: polling inicial de 5 segundos configurable, en primer plano, sin peticiones solapadas.
 - DEC-016: HTTP sin autenticación solo para pruebas controladas; loopback por defecto, sin exposición a Internet. Acceso LAN físico requiere protección y autorización.
 - FRONT y BACKEND conformes. Protocolo offline pendiente de TASK-004. No se autoriza pérdida de cambios reales.
+
+### 2026-11-30 — Cierre TASK-004 (OWNER autoriza)
+
+- DEC-017: POST sync de una operación UUID, ACK histórico y snapshot completo; deduplicación transaccional y retención de historial durante MVP.
+- DEC-018: última operación nueva aceptada gana; duplicados y no-op no incrementan versión.
+- DEC-019: SQLite v2 conserva base remota y proyecta pendientes en orden; ACK y snapshot se aplican en una transacción, sin estado confirmado persistente.
+- DEC-020: rechazo definitivo conserva operación y pausa cola; excluir rechazada de la proyección. Reinicio de entorno requiere intervención explícita.
+- Implementación y pruebas TASK-007/008 pendientes de validación; no activar integración real hasta superar pruebas.

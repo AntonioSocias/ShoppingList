@@ -30,14 +30,14 @@
 - [x] Configurar Alembic y ejecutar primera migración (OWNER).
 - [x] Cargar productos predefinidos de forma idempotente (OWNER).
 - [x] Implementar consulta y marcado/desmarcado de productos (pruebas básicas OWNER).
-- [ ] Implementar sincronizacion.
+- [ ] Implementar sincronizacion (TASK-007: código inicial publicado, pendiente de pruebas).
 - [ ] Crear pruebas automatizadas.
 
 ## Fase 4 - Integracion Android
 
 - [x] Definir contrato de la API (TASK-003, DONE).
 - [x] Preparar cliente HTTP aislado y pruebas (TASK-006, DONE, integrado en main).
-- [ ] Implementar cola de cambios pendientes.
+- [ ] Implementar cola de cambios pendientes (TASK-008, FRONT).
 - [ ] Adaptar importSnapshot.
 - [ ] Probar sincronizacion.
 - [ ] Probar funcionamiento offline.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-TASK-004 sigue en REVIEW. FRONT registró la revisión de SQLite, cola y reconciliación. Quedan el acuerdo con BACKEND y la validación de OWNER. [TASK-004](AGENT_HANDOFF.md#task-004) TASK-005 sigue IN_PROGRESS: OWNER comunica pruebas básicas correctas; pendientes errores HTTP y concurrencia. TASK-006 DONE, cliente aislado integrado; no se han ejecutado peticiones reales desde Android. Tras acuerdo del protocolo, formalizar implementación de POST sync y cola SQLite en paralelo, y pruebas de integración de dos emuladores.
+TASK-004 DONE. TASK-007 BACKEND y TASK-008 FRONT en paralelo; TASK-009 validación integral pendiente. TASK-005 conserva IN_PROGRESS hasta verificar errores y concurrencia. Segunda migración y pruebas de sincronización publicadas sin ejecución local por BACKEND. No activar sincronización real hasta validar ambos componentes.
