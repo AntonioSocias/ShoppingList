@@ -2,6 +2,12 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+val shoppingListServerUrl = providers.gradleProperty("shoppingListServerUrl")
+
+fun javaStringLiteral(value: String): String =
+    "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"")
+        .replace("\r", "\\r").replace("\n", "\\n") + "\""
+
 android {
     namespace = "com.example.shoppinglist"
     compileSdk {
@@ -16,9 +22,15 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "SHOPPING_LIST_SERVER_URL",
+            javaStringLiteral(shoppingListServerUrl.getOrElse("")))
     }
 
     buildTypes {
+        debug {
+            buildConfigField("String", "SHOPPING_LIST_SERVER_URL",
+                javaStringLiteral(shoppingListServerUrl.getOrElse("http://10.0.2.2:8000")))
+        }
         release {
             optimization {
                 enable = true
@@ -32,6 +44,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 
@@ -42,7 +55,10 @@ dependencies {
     implementation(libs.material)
     implementation(libs.navigation.fragment)
     implementation(libs.navigation.ui)
+    implementation(libs.okhttp)
+    implementation(libs.gson)
     testImplementation(libs.junit)
+    testImplementation(libs.mockwebserver)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }
