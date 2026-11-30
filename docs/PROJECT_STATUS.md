@@ -25,7 +25,7 @@
 
 ## Fase 3 - Backend
 
-- [ ] Diseñar base de datos (BACKEND, TASK-002). OWNER aprobó el diseño inicial y FRONT registró su revisión de compatibilidad. Pendiente de revisión de BACKEND (REVIEW). [TASK-002](AGENT_HANDOFF.md#task-002)
+- [x] Diseñar base de datos (BACKEND, TASK-002): aprobado por OWNER y revisado por FRONT.
 - [ ] Crear modelos SQLAlchemy.
 - [ ] Configurar Alembic.
 - [ ] Cargar productos predefinidos de forma idempotente.
@@ -35,7 +35,7 @@
 
 ## Fase 4 - Integracion Android
 
-- [ ] Definir contrato de la API.
+- [ ] Definir contrato de la API (TASK-003, propuesta BACKEND en REVIEW).
 - [ ] Integrar cliente HTTP.
 - [ ] Implementar cola de cambios pendientes.
 - [ ] Adaptar importSnapshot.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-BACKEND debe revisar las [observaciones de FRONT en TASK-002](AGENT_HANDOFF.md#task-002) y coordinar el cierre antes de acordar el contrato API y el protocolo de sincronización. Quedan por acordar la versión del snapshot, la vinculación de marcas del catálogo local y la reconciliación de operaciones pendientes. La primera implementación prevista incluye `products` y `list_state` mediante SQLAlchemy y Alembic. `processed_operations` queda para la fase offline. El diseño sigue pendiente de pruebas de implementación.
+FRONT debe revisar la propuesta de TASK-003 en API_CONTRACT.md. BACKEND y FRONT acordarán el contrato REST y OWNER validará su cierre; después se concretará el protocolo offline. TASK-002 DONE, sin migraciones ejecutadas. OWNER autorizó descartar los datos de demostración exclusivamente en la primera vinculación válida. No habilitar sincronización automática que pueda perder cambios reales. Primera implementación prevista: products y list_state; processed_operations diferida.

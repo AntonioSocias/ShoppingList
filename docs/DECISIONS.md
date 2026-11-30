@@ -54,12 +54,18 @@ Registrar fecha, decision, motivo y componentes afectados.
 - Componentes afectados: BACKEND, FRONT y documentación compartida.
 - Las entidades de hogares, miembros y múltiples listas quedan fuera del MVP. Autenticación, polling y contrato API siguen pendientes de validación; el diseño de TASK-002 se registra más abajo; no exponer el servidor sin protección a Internet.
 
-### 2026-11-30 — Diseño de TASK-002 (aprobado por OWNER, pendiente de revisión de FRONT)
+### 2026-11-30 — Diseño de TASK-002 (aprobado por OWNER y revisado por FRONT)
 
 - DEC-009: products con BIGINT IDENTITY, name, purchased y updated_at; sin revisión individual ni position en servidor. IDs serializados como cadenas; position local conserva el orden del snapshot.
 - DEC-010: list_state con una sola fila y versión global, incrementada únicamente con cambios efectivos, en la misma transacción.
 - DEC-011: diez productos iniciales mediante migración de datos Alembic registrada una sola vez.
 - DEC-012: primera implementación limitada a products y list_state; processed_operations se diseña ahora pero se migra en la fase offline.
 - Motivo: simplicidad del MVP y compatibilidad con Android. Detalles y restricciones en DATABASE.md.
-- Bloqueos de escritura, estrategia de snapshot consistente, tratamiento de IDs de ejemplo y contrato de idempotencia sujetos a revisión conjunta. No habilitar sincronización que pierda cambios locales.
+- Bloqueos de escritura, estrategia de snapshot consistente y contrato de idempotencia se concretarán en la implementación y el protocolo conjunto. El tratamiento de ejemplos se resuelve más abajo. No habilitar sincronización que pierda cambios locales.
 - No se ha implementado código ni ejecutado migraciones.
+
+### 2026-11-30 — Cierre de TASK-002
+
+- DEC-013 (aprobada por OWNER): descartar los ocho productos de demostración y sus marcas locales únicamente durante la primera vinculación válida al catálogo remoto. Sin migración asistida ni asociación por nombre. No afecta a datos reales posteriores ni autoriza reinicializaciones automáticas.
+- FRONT confirma compatibilidad del esquema. BACKEND acepta IDs como cadenas, orden numérico recibido, metadatos de versión y migraciones SQLite conservadoras. Se acepta version como cadena decimal en la propuesta de contrato; el contrato completo sigue sujeto a validación conjunta.
+- TASK-002 cerrada como diseño; no se han ejecutado migraciones ni pruebas nuevas.

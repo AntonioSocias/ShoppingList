@@ -68,7 +68,7 @@ FRONT → BACKEND
 
 - Emisor: OWNER
 - Destinatario: BACKEND
-- Estado: REVIEW
+- Estado: DONE
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
@@ -109,4 +109,28 @@ OWNER: diseño aprobado para revisión de compatibilidad.
 
 [DATABASE.md](DATABASE.md), [DECISIONS.md](DECISIONS.md), [ShoppingItem.java](../ShoppingList-Android/app/src/main/java/com/example/shoppinglist/ShoppingItem.java), [ShoppingListDatabase.java](../ShoppingList-Android/app/src/main/java/com/example/shoppinglist/ShoppingListDatabase.java), [ShoppingListViewModel.java](../ShoppingList-Android/app/src/main/java/com/example/shoppinglist/ShoppingListViewModel.java) y [catálogo de ejemplo](../ShoppingList-Android/app/src/main/res/values/strings.xml).
 
-La revisión de BACKEND está pendiente. TASK-002 sigue en `REVIEW`.
+La revisión de FRONT se ha recibido y ha sido evaluada por BACKEND.
+
+#### Cierre de BACKEND / OWNER
+
+2026-11-30: BACKEND valida la revisión de FRONT, sin cambios en el esquema PostgreSQL. Acepta IDs de cadena, orden del array, versión global candidata como cadena decimal, snapshots completos validados, migración SQLite y conservación de pendientes. OWNER autoriza descartar únicamente el catálogo de demostración y sus marcas en la primera vinculación válida, sin interfaz de migración. La excepción no afecta a datos reales. Los detalles de confirmaciones, reinicio de servidor, idempotencia y reconciliación quedan para TASK-003 y el protocolo posterior. No se han realizado pruebas nuevas ni cambios funcionales. TASK-002 DONE.
+
+### TASK-003
+
+- Emisor: OWNER
+- Destinatario: SHARED (BACKEND y FRONT)
+- Estado: REVIEW
+- Prioridad: Alta
+- Fecha: 2026-11-30
+
+#### Solicitud
+
+Definir conjuntamente el contrato REST mínimo para una lista compartida de productos predefinidos. Documentar GET y PATCH, JSON, validación, errores, versiones y límites de la primera implementación. Reservar la sincronización offline para la siguiente fase, sin habilitar importación automática o reintentos inseguros.
+
+#### Respuesta de BACKEND
+
+Propuesta inicial en [API_CONTRACT.md](API_CONTRACT.md), pendiente de revisión conjunta. GET /api/v1/products devuelve snapshot completo, PATCH /api/v1/products/{id} establece el valor booleano. Ambos devuelven snapshot consistente en caso de éxito. IDs y version como cadenas decimales. POST /api/v1/sync reservado, no implementado. No se han ejecutado pruebas ni cambiado código.
+
+#### Revisión de FRONT
+
+Pendiente. Revisar formatos estrictos, errores, respuesta PATCH, compatibilidad con SQLite y primera vinculación, conectividad local y separación de la fase offline. Proponer ajustes sin implementar código. Registrar respuesta aquí, actualizar PROJECT_STATUS.md si procede y mantener REVIEW hasta validación conjunta y de OWNER. Solicitar autorización antes de commit/push.

@@ -2,7 +2,7 @@
 
 ## Estado
 
-TASK-002: diseño de BACKEND aprobado por OWNER el 2026-11-30 para revisión de FRONT. Pendiente de validación de compatibilidad y contrato conjunto; sin implementación ni migraciones ejecutadas.
+TASK-002: diseño aprobado por OWNER y revisión de compatibilidad de FRONT aceptada por BACKEND el 2026-11-30. Sin cambios en las tablas propuestas. Contrato API y protocolo de sincronización aún pendientes de acuerdo conjunto; sin implementación ni migraciones ejecutadas.
 
 ## Alcance
 
@@ -53,9 +53,9 @@ Guardar el identificador y contenido de la operación, junto con la versión res
 
 - Serializar id BIGINT como cadena decimal opaca; Android ShoppingItem y SQLite ya usan String/TEXT.
 - La lista se devuelve ordenada numéricamente por ID; Android conserva su campo position local derivado del orden recibido, sin ordenar cadenas lexicográficamente.
-- Snapshot completo candidato: {"version":1,"products":[{"id":"1","name":"Leche","purchased":false}]}.
-- updated_at no necesita exponerse inicialmente. version global permite descartar snapshots antiguos; los detalles de protocolo siguen pendientes.
-- Los IDs locales sample-0 a sample-7 no identifican productos reales del servidor. FRONT debe proponer una vinculación inicial explícita que no pierda cambios locales ni los reasigne por nombre sin autorización.
+- Snapshot completo candidato: {"version":"1","products":[{"id":"1","name":"Leche","purchased":false}]}.
+- updated_at no necesita exponerse inicialmente. Se acepta para el contrato candidato version como cadena decimal positiva de 64 bits, al igual que los IDs; Android puede validarla y convertirla a long sin pérdida de precisión. La versión global permite descartar snapshots antiguos. Los detalles de protocolo siguen pendientes.
+- OWNER autoriza descartar exclusivamente los ocho productos de demostración sample-0 a sample-7 y sus marcas durante la primera vinculación válida con el servidor. No se trasladan ni reasignan por nombre; no se requiere interfaz de migración de ejemplos. La sustitución y el registro de vinculación deben ser atómicos, tras validar el snapshot completo; si falla, conservar la lista local. Esta excepción no autoriza borrar cambios reales posteriores.
 - Mantener cola duradera en SQLite, registrar cambios y operaciones en una misma transacción local y reaplicar pendientes al importar. No eliminar operaciones hasta confirmación. Acordar migración SQLite, inicialización, orden, reintentos y tratamiento de errores con FRONT antes de activar sincronización.
 
 ## Pruebas de aceptación previstas
