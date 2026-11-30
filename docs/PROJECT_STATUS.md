@@ -25,7 +25,7 @@
 
 ## Fase 3 - Backend
 
-- [ ] Diseñar base de datos (BACKEND, TASK-002): diseño documentado y aprobado por OWNER, pendiente de revisión de FRONT (REVIEW).
+- [ ] Diseñar base de datos (BACKEND, TASK-002). OWNER aprobó el diseño inicial y FRONT registró su revisión de compatibilidad. Pendiente de revisión de BACKEND (REVIEW). [TASK-002](AGENT_HANDOFF.md#task-002)
 - [ ] Crear modelos SQLAlchemy.
 - [ ] Configurar Alembic.
 - [ ] Cargar productos predefinidos de forma idempotente.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-FRONT: revisar compatibilidad del diseño de TASK-002 en DATABASE.md y registrar conclusiones en AGENT_HANDOFF.md. BACKEND: resolver observaciones y cerrar TASK-002 antes de acordar contrato API y protocolo de sincronización. Primera implementación: products y list_state mediante SQLAlchemy/Alembic; processed_operations diferida hasta la fase offline. No se han ejecutado migraciones ni pruebas de este diseño.
+BACKEND debe revisar las [observaciones de FRONT en TASK-002](AGENT_HANDOFF.md#task-002) y coordinar el cierre antes de acordar el contrato API y el protocolo de sincronización. Quedan por acordar la versión del snapshot, la vinculación de marcas del catálogo local y la reconciliación de operaciones pendientes. La primera implementación prevista incluye `products` y `list_state` mediante SQLAlchemy y Alembic. `processed_operations` queda para la fase offline. El diseño sigue pendiente de pruebas de implementación.
