@@ -55,3 +55,13 @@ Se inspeccionaron el código Java, el manifest, la configuración Gradle, los re
 
 - `:app:testDebugUnitTest` pasó con 1 prueba y 0 fallos. La prueba unitaria existente no cubre la lógica de la lista.
 - `:app:connectedDebugAndroidTest --offline` pasó con 4 pruebas y 0 fallos en el emulador de API 37, incluidas las 3 pruebas de SQLite.
+
+## TASK-006 · Cliente REST aislado
+
+[ShoppingListApi](../ShoppingList-Android/app/src/main/java/com/example/shoppinglist/ShoppingListApi.java) ofrece dos llamadas síncronas para un hilo de trabajo. `getProducts()` consulta el catálogo y `setPurchased(id, purchased)` envía el estado final. Ambas devuelven un `ShoppingListSnapshot` inmutable, con versión global `long` y productos `ShoppingItem` en el orden de la respuesta. El cliente solo acepta un `200` con JSON válido, conserva los IDs como `String` y distingue estado HTTP, timeout, fallo de red y respuesta inválida. Un fallo de transporte durante PATCH deja incierto el resultado. El cliente no reenvía PATCH ni sigue redirecciones.
+
+La URL se configura en la compilación con `-PshoppingListServerUrl=<origen>`, o al construir el cliente mediante `ShoppingListApi(String)`. El origen incluye esquema, host y puerto si corresponde. La compilación debug usa `http://10.0.2.2:8000` por defecto, que apunta al loopback del equipo anfitrión desde el emulador Android. En Android, el HTTP de depuración se limita al alias del emulador y a hosts de loopback. Release requiere un origen HTTPS explícito. [Red del emulador Android](https://developer.android.com/studio/run/emulator-networking-address) · [Configuración de seguridad de red de Android](https://developer.android.com/privacy-and-security/security-config)
+
+El cliente usa el permiso `INTERNET`. La interfaz y el ViewModel aún no lo invocan. SQLite sigue siendo la única fuente de datos visible. La integración posterior debe comparar y guardar la versión al importar, registrar la primera vinculación en la misma transacción según DEC-013 y gestionar las operaciones locales antes de activar la importación automática.
+
+Las pruebas del cliente usan JUnit 4 y MockWebServer en la JVM. Verifican la petición y la respuesta HTTP sin depender del entorno FastAPI, un emulador o SQLite. Las pruebas instrumentadas existentes siguen cubriendo la persistencia SQLite. [ShoppingListApiTest](../ShoppingList-Android/app/src/test/java/com/example/shoppinglist/ShoppingListApiTest.java) · [Contrato REST](API_CONTRACT.md)

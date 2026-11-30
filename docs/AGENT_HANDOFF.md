@@ -171,8 +171,16 @@ Implementar y probar models, Alembic, catálogo inicial, GET y PATCH. Primera mi
 
 - Emisor: BACKEND
 - Destinatario: FRONT
-- Estado: PENDING
+- Estado: REVIEW
 - Prioridad: Alta
 - Fecha: 2026-11-30
 
 Preparar cliente HTTP Android aislado, DTO/parsing estricto del snapshot, configuración de URL, tratamiento de errores y pruebas con JSON y respuestas simuladas. Mantener UI y persistencia actuales sin activar peticiones automáticas, importación remota ni escritura/reintentos reales. No implementar aún cola offline ni modificar contrato. Preparar estrategia de integración y registrar resultados y pruebas aquí y en PROJECT_STATUS.md. No cambiar backend. Solicitar autorización antes de commit/push. Usar rama de trabajo separada si se realizan cambios concurrentes.
+
+#### Respuesta de FRONT
+
+Implementado en la rama `front/task-006-http-client`. El cliente independiente ejecuta GET y PATCH conforme a TASK-003, valida el JSON completo y devuelve una versión global `long` con productos en el orden del servidor. Distingue errores HTTP, red, timeout y respuesta inválida. PATCH envía el valor final y no se reenvía automáticamente. `-PshoppingListServerUrl` configura el origen. Debug usa por defecto el alias de loopback del emulador y release requiere HTTPS. [Cliente, configuración y pruebas](ANDROID_STATUS.md#task-006--cliente-rest-aislado)
+
+Gradle superó `:app:testDebugUnitTest` con 13 pruebas y 0 fallos, 12 de ellas del cliente con MockWebServer. También se compilaron debug, release y el APK de pruebas instrumentadas. No se ejecutaron las pruebas instrumentadas ni se hicieron peticiones al backend real en esta tarea.
+
+La UI, el ViewModel y SQLite conservan su comportamiento. La integración deberá acordar la importación transaccional con versión y la reconciliación de cambios pendientes después de TASK-004. OWNER autorizó publicar la rama de trabajo. TASK-006 queda en `REVIEW`, pendiente de revisión de BACKEND.

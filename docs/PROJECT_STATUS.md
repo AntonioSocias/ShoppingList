@@ -36,7 +36,7 @@
 ## Fase 4 - Integracion Android
 
 - [x] Definir contrato de la API (TASK-003, DONE).
-- [ ] Preparar cliente HTTP aislado y pruebas (FRONT, TASK-006).
+- [x] Preparar cliente HTTP aislado y pruebas (FRONT, TASK-006 en REVIEW). [TASK-006](AGENT_HANDOFF.md#task-006)
 - [ ] Implementar cola de cambios pendientes.
 - [ ] Adaptar importSnapshot.
 - [ ] Probar sincronizacion.
@@ -51,4 +51,4 @@ Fuera del alcance inicial: múltiples listas, hogares, miembros, invitaciones, C
 
 ## Siguiente tarea
 
-TASK-005 BACKEND: ejecutar y comprobar migración y endpoints del código inicial. TASK-006 FRONT: preparar cliente HTTP y pruebas aisladas sin activar sincronización. TASK-004 SHARED: definir protocolo offline. TASK-003 DONE. Ninguna migración ni prueba de ejecución realizada por BACKEND todavía.
+TASK-005 BACKEND: ejecutar y comprobar migración y endpoints del código inicial. TASK-006 FRONT: cliente HTTP aislado y pruebas simuladas completados, pendientes de revisión. TASK-004 SHARED: definir protocolo offline. TASK-003 DONE. Ninguna migración ni prueba de ejecución realizada por BACKEND todavía.
